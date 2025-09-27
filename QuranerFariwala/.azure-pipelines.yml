@@ -1,0 +1,14 @@
+# .azure-pipelines.yml (root or QuranerFariwala/)
+trigger:
+  - main
+
+jobs:
+- job: ValidateDistribution
+  steps:
+  - task: PowerShell@2
+    inputs:
+      targetType: 'inline'
+      script: |
+        $log = Get-Content 'QuranerFariwala/distribution-log.csv'
+        if ($log.Count -lt 2) { throw "No distribution entries found." }
+        Write-Host "✅ Distribution log validated."

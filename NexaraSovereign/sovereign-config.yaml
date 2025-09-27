@@ -1,0 +1,9 @@
+# Location: AOI/NexaraSovereign/
+modules:
+  - name: distribute
+    enabled: true
+  - name: audit
+    enabled: false
+flags:
+  dryRun: true
+  logInvocation: true

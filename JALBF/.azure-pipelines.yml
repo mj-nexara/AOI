@@ -1,0 +1,13 @@
+# .azure-pipelines.yml (root or JALBF/)
+trigger:
+  - main
+
+jobs:
+- job: LintMarkdown
+  steps:
+  - task: Bash@3
+    inputs:
+      targetType: 'inline'
+      script: |
+        npm install -g markdownlint-cli
+        markdownlint "JALBF/drafts/*.md"

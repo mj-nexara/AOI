@@ -1,0 +1,12 @@
+# .azure-pipelines.yml (root or NexaraSovereign/)
+trigger:
+  - main
+
+jobs:
+- job: InvokeModules
+  steps:
+  - task: PowerShell@2
+    inputs:
+      targetType: 'filePath'
+      filePath: 'NexaraSovereign/modules/invoke-module.ps1'
+      arguments: '-ModuleName distribute -LogInvocation'
